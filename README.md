@@ -140,6 +140,32 @@ kategori, tahun, deskripsi, dan penyelenggara (opsional) melalui
 `POST /api/v1/achievements/`. Penambahan memerlukan login sebagai pemilik
 portofolio. Field dan serialisasi JSON mengikuti model `Achievement` Django.
 
+### TUGAS 9
 
+1. 
+Experience memakai @JsonSerializable(fieldRename: FieldRename.snake), dan ApiClient mengirim experience.toJson().
+dengan begitu, properti dart like startedAt otomatis menjadi started_at sesuai konversi API Django
+@JsonKey(includeToJson: false) mencegah filed yang bukan input untuk pembuatan data seperti id, startedAt, starCount
+mengurangi risiko
+
+2. 
+Misal Di halaman daftar Experience, Future disimpan di initState(). Kalau pemanggilan API dibuat langsung di build(), setiap rebuild bisa memulai request baru say saat parent berubah sehingga terjadi request berulang
+
+Untuk HTTP non-2xx, ApiClient melempar ApiException agar kegagalan menjadi error Future yang dapat ditampilkan beserta pesan dan tombol coba lagi, kalau mengembalikan Null, akan membuat error tidak tampak
+
+3. 
+SessionAuthentication
+mengandalkan sesi browser dan cookie session. request yang mengubah data juga perlu memenuhi perlindungan CSRF. Flutter project ini memakai alur token:
+login -> endpoint token -> mengirim ke Authorization: Token <token>
+
+Authorization: Token <token> dipakai untuk request terautentikasi itu lebih sesuai untuk klien mobile yang tidak memakai alur cookie browser, token disimpan di memori app dan dihilangkan saat logout
+
+Keduanya dapat tetap aktif di backend: klien mobile mengirim token, sedangkan sesi tetap berguna untuk akses berbasis browser seperti Django Admin atau browsable API
+
+4. 
+job build yang memakai reusable workflow Flutter dari very_good_workflows adalah gerbang pemeriksaan kode, sedangkan build_apk biasanya menjalankan kompilasi APK Android
+Workflow Flutter VGV saat ini menjalankan pengambilan dependency, pemeriksaan format, flutter analyze, dan pengujian dengan coverage
+
+*.g.dart diabaikan Git karena merupakan keluaran generator dan dapat dibuat ulang. Namun, karena analyzer dan build memerlukan kode hasil generate, CI harus menjalankan build_runner sebelum pemeriksaan/build, atau menyediakan file hasil generate dengan cara lain.
 
 AI Disclosure: Saya memakai LLM ChatGPT berupa menganalisis mengapa kode buatan saya error dan mengkoreksi secara manual sesuai dengan saran AI.
