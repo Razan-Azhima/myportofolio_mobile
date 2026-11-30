@@ -19,6 +19,12 @@ class MyHomePage extends StatelessWidget {
       Icons.work_history,
       color: Colors.deepPurple,
     ),
+    ItemHomepage(
+      "Lihat Achievements",
+      Icons.emoji_events,
+      color: Colors.orange,
+    ),
+    ItemHomepage("Tambah Achievement", Icons.add, color: Colors.teal),
   ];
 
   @override

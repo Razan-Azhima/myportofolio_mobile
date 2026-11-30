@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:myportofolio_mobile/config.dart';
+import 'package:myportofolio_mobile/models/achievement.dart';
 import 'package:myportofolio_mobile/models/experience.dart';
 
 class ApiException implements Exception {
@@ -99,6 +100,29 @@ class ApiClient {
     return Experience.fromJson(body);
   }
 
+  Future<Achievement> createAchievement(
+    Achievement achievement,
+    String token,
+  ) async {
+    final response = await _send(
+      () => _client.post(
+        _uri('achievements/'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Token $token',
+        },
+        body: jsonEncode(achievement.toJson()),
+      ),
+    );
+    final body = _decodeResponse(response);
+    _checkResponse(response, body);
+
+    if (body is! Map<String, dynamic>) {
+      throw const ApiException('Respons Achievement dari server tidak valid.');
+    }
+    return Achievement.fromJson(body);
+  }
+
   Future<List<Experience>> getExperiences() async {
     final response = await _send(() => _client.get(_uri('experiences/')));
     final body = _decodeResponse(response);
@@ -117,6 +141,27 @@ class ApiClient {
 
     return items
         .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<List<Achievement>> getAchievements() async {
+    final response = await _send(() => _client.get(_uri('achievements/')));
+    final body = _decodeResponse(response);
+    _checkResponse(response, body);
+
+    final items = body is List
+        ? body
+        : body is Map<String, dynamic> && body['results'] is List
+        ? body['results'] as List
+        : null;
+    if (items == null || items.any((item) => item is! Map<String, dynamic>)) {
+      throw const ApiException(
+        'Respons daftar Achievement dari server tidak valid.',
+      );
+    }
+
+    return items
+        .map((item) => Achievement.fromJson(item as Map<String, dynamic>))
         .toList();
   }
 

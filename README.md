@@ -132,6 +132,13 @@ Kategori, field, dan serialisasi JSON mengikuti model `Experience` Django.
 Tanggal mulai diisi otomatis oleh backend; tanggal selesai bersifat opsional
 dan dibiarkan kosong untuk pengalaman yang masih berlangsung.
 
+### Achievements
+
+Halaman **Lihat Achievements** membaca daftar dari endpoint
+`GET /api/v1/achievements/`. Form **Tambah Achievement** mengirim judul,
+kategori, tahun, deskripsi, dan penyelenggara (opsional) melalui
+`POST /api/v1/achievements/`. Penambahan memerlukan login sebagai pemilik
+portofolio. Field dan serialisasi JSON mengikuti model `Achievement` Django.
 
 
 

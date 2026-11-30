@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:myportofolio_mobile/screens/achievement_form.dart';
+import 'package:myportofolio_mobile/screens/achievement_list.dart';
 import 'package:myportofolio_mobile/screens/education_form.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/experience_list.dart';
@@ -39,6 +41,8 @@ class MyApp extends StatelessWidget {
         '/login': (context) => const LoginScreen(),
         '/add-experience': (context) => const ExperienceFormPage(),
         '/experiences': (context) => const ExperienceListPage(),
+        '/add-achievement': (context) => const AchievementFormPage(),
+        '/achievements': (context) => const AchievementListPage(),
       },
     );
   }

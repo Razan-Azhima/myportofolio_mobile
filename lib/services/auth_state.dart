@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:myportofolio_mobile/models/achievement.dart';
 import 'package:myportofolio_mobile/models/experience.dart';
 import 'package:myportofolio_mobile/services/api_client.dart';
 
@@ -24,6 +25,16 @@ class AuthState extends ChangeNotifier {
   }
 
   Future<List<Experience>> getExperiences() => _apiClient.getExperiences();
+
+  Future<Achievement> createAchievement(Achievement achievement) {
+    final token = _token;
+    if (token == null) {
+      throw const ApiException('Silakan login untuk menambah achievement.');
+    }
+    return _apiClient.createAchievement(achievement, token);
+  }
+
+  Future<List<Achievement>> getAchievements() => _apiClient.getAchievements();
 
   Future<void> logout() async {
     final token = _token;

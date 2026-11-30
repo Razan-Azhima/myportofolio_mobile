@@ -52,6 +52,25 @@ class LeftDrawer extends StatelessWidget {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.emoji_events),
+            title: const Text('Lihat Achievements'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/achievements');
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.add),
+            title: const Text('Tambah Achievement'),
+            onTap: () {
+              Navigator.pop(context);
+              final route = context.read<AuthState>().isAuthenticated
+                  ? '/add-achievement'
+                  : '/login';
+              Navigator.pushNamed(context, route);
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Project'),
             // Navigasi ke halaman tambah proyek

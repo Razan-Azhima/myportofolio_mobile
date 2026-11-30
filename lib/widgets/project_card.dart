@@ -30,6 +30,13 @@ class ItemCard extends StatelessWidget {
                 ? '/add-experience'
                 : '/login';
             Navigator.pushNamed(context, route);
+          } else if (item.name == "Lihat Achievements") {
+            Navigator.pushNamed(context, '/achievements');
+          } else if (item.name == "Tambah Achievement") {
+            final route = context.read<AuthState>().isAuthenticated
+                ? '/add-achievement'
+                : '/login';
+            Navigator.pushNamed(context, route);
           } else if (item.name == "Logout") {
             final authState = context.read<AuthState>();
             if (!authState.isAuthenticated) {
