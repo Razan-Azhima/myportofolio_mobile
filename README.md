@@ -111,6 +111,10 @@ cth:
 
 ### TUTORIAL 10: Tambah Experience
 
+Halaman **Lihat Pengalaman** mengambil daftar pengalaman dari endpoint
+`GET /api/v1/experiences/`. Respons dapat berupa daftar langsung atau daftar
+terpaginasikan di dalam properti `results`.
+
 Form **Tambah Pengalaman** mengirim data ke endpoint Django
 `POST /api/v1/experiences/`. Login menggunakan username dan password Django
 terlebih dahulu; token API disimpan di memori aplikasi dan dicabut saat logout.
@@ -127,6 +131,8 @@ Sebelum menjalankan aplikasi:
 Kategori, field, dan serialisasi JSON mengikuti model `Experience` Django.
 Tanggal mulai diisi otomatis oleh backend; tanggal selesai bersifat opsional
 dan dibiarkan kosong untuk pengalaman yang masih berlangsung.
+
+
 
 
 AI Disclosure: Saya memakai LLM ChatGPT berupa menganalisis mengapa kode buatan saya error dan mengkoreksi secara manual sesuai dengan saran AI.

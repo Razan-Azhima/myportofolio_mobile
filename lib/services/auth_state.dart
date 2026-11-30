@@ -23,6 +23,8 @@ class AuthState extends ChangeNotifier {
     return _apiClient.createExperience(experience, token);
   }
 
+  Future<List<Experience>> getExperiences() => _apiClient.getExperiences();
+
   Future<void> logout() async {
     final token = _token;
     if (token == null) return;

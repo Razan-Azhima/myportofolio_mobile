@@ -69,4 +69,43 @@ void main() {
       expect(created.title, 'Research Assistant');
     },
   );
+
+  test('getExperiences reads a paginated Experience response', () async {
+    final client = ApiClient(
+      client: MockClient((request) async {
+        expect(request.method, 'GET');
+        expect(request.url.path, '/api/v1/experiences/');
+        return http.Response(
+          jsonEncode({
+            'count': 1,
+            'next': null,
+            'previous': null,
+            'results': [
+              {
+                'id': 'd7c6fe53-430a-41f0-9e4a-81898f4e3d68',
+                'title': 'Research Assistant',
+                'description': 'Supported a research project.',
+                'category': 'research',
+                'thumbnail': null,
+                'thumbnail_direct_url': '',
+                'started_at': '2025-01-10T09:00:00Z',
+                'ended_at': null,
+                'star_count': 0,
+                'is_starred': false,
+              },
+            ],
+          }),
+          200,
+        );
+      }),
+    );
+    addTearDown(client.close);
+
+    final experiences = await client.getExperiences();
+
+    expect(experiences, hasLength(1));
+    expect(experiences.single.title, 'Research Assistant');
+    expect(experiences.single.category, 'research');
+    expect(experiences.single.startedAt, DateTime.utc(2025, 1, 10, 9));
+  });
 }

@@ -99,6 +99,27 @@ class ApiClient {
     return Experience.fromJson(body);
   }
 
+  Future<List<Experience>> getExperiences() async {
+    final response = await _send(() => _client.get(_uri('experiences/')));
+    final body = _decodeResponse(response);
+    _checkResponse(response, body);
+
+    final items = body is List
+        ? body
+        : body is Map<String, dynamic> && body['results'] is List
+        ? body['results'] as List
+        : null;
+    if (items == null || items.any((item) => item is! Map<String, dynamic>)) {
+      throw const ApiException(
+        'Respons daftar Experience dari server tidak valid.',
+      );
+    }
+
+    return items
+        .map((item) => Experience.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
   Future<void> logout(String token) async {
     final response = await _send(
       () => _client.post(

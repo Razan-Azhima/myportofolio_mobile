@@ -19,7 +19,9 @@ class ItemCard extends StatelessWidget {
         // Aksi ketika kartu ditekan oleh pengguna.
         onTap: () async {
           // Menampilkan SnackBar dengan pesan interaktif.
-          if (item.name == "Tambah Proyek") {
+          if (item.name == "Lihat Pengalaman") {
+            Navigator.pushNamed(context, '/experiences');
+          } else if (item.name == "Tambah Proyek") {
             Navigator.pushNamed(context, '/add-project');
           } else if (item.name == "Tambah Edukasi") {
             Navigator.pushNamed(context, '/add-edu');

@@ -44,6 +44,14 @@ class LeftDrawer extends StatelessWidget {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.work_outline),
+            title: const Text('Lihat Pengalaman'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, '/experiences');
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Project'),
             // Navigasi ke halaman tambah proyek
